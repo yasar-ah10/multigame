@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexPlay | Ultimate Gaming Hub</title>
+    <meta name="description" content="Play the best premium games online. Instant access, no downloads.">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="https://unpkg.com/convex@1.3.0/dist/browser.bundle.js"></script>
+</head>
+
+<body>
+    <div class="floating-shapes">
+        <div class="shape-1"></div>
+        <div class="shape-2"></div>
+    </div>
+
+    <nav id="navbar">
+        <a href="#" class="logo">
+            NEX<span>PLAY</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#games">Games</a></li>
+
+            <!-- User Section -->
+            <li class="user-pill" id="user-section" style="display: none;">
+                <div class="currency-display" onclick="openStore('currency')">
+                    <span>🪙</span> <span id="user-balance">0</span>
+                </div>
+                <div class="shop-icon" onclick="openStore('featured')">🛒</div>
+                <div style="width: 1px; height: 15px; background: rgba(255,255,255,0.2);"></div>
+                <div id="user-profile">USER</div>
+            </li>
+
+            <li id="auth-btn-li">
+                <button id="login-btn" class="login-btn-small" onclick="toggleAuth()">Sign In</button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Renamed Hero to Featured Section to match Poki style more -->
+    <header id="home" class="featured-section">
+        <div class="featured-grid">
+            <div class="featured-item large" onclick="playGame('retro-bowl-pro', 'Retro Bowl Pro')">
+                <div class="featured-content">
+                    <span class="badge new">New Release</span>
+                    <h1>Retro Bowl <span class="gradient-text">Pro</span></h1>
+                    <p>Manage your dream team and win the championship.</p>
+                    <button class="btn-primary">Play Now</button>
+                </div>
+                <div class="featured-bg" style="background: linear-gradient(45deg, #00b09b, #96c93d);"></div>
+            </div>
+            <div class="featured-item" onclick="playGame('stick-fighter', 'Stick Fighter')">
+                <div class="featured-content">
+                    <h3>Stick Fighter</h3>
+                    <p>Physics based combat.</p>
+                </div>
+                <div class="featured-bg" style="background: linear-gradient(45deg, #8E2DE2, #4A00E0);"></div>
+            </div>
+            <div class="featured-item" onclick="playGame('drift-king', 'Drift King')">
+                <div class="featured-content">
+                    <h3>Drift King</h3>
+                    <p>High speed racing.</p>
+                </div>
+                <div class="featured-bg" style="background: linear-gradient(45deg, #DD2476, #FF512F);"></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="games">
+        <div class="section-header">
+            <h2 class="section-title-small">Trending <span class="gradient-text">Games</span></h2>
+            <div id="filters" class="filters-container">
+                <!-- Filters injected by JS -->
+            </div>
+        </div>
+
+        <div class="games-grid" id="games-container">
+            <!-- Loading State or Initial Content -->
+            <div style="text-align: center; grid-column: 1 / -1; color: var(--text-muted);">
+                <p>Loading game library...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h2 class="gradient-text">Unlock Premium</h2>
+            <p style="margin: 1rem 0 2rem; color: var(--text-muted);">Get unlimited access to all premium games for just
+                $9.99/mo.</p>
+            <div id="stripe-element">
+                <!-- Stripe Elements Placeholder -->
+                <button id="checkout-btn" class="btn-primary" style="width: 100%;">Pay with Stripe</button>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">Secure payment powered by Stripe
+            </p>
+        </div>
+    </div>
+
+    <!-- Store / Supply Drop Modal -->
+    <div id="store-modal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <button class="close-modal" onclick="closeStore()">&times;</button>
+            <h2 class="gradient-text">TACTICAL SUPPLY DROP</h2>
+            <p class="section-subtitle" style="margin-bottom: 1rem;">Acquire new assets for your profile.</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="filterStore('featured')">Featured</button>
+                <button class="tab-btn" onclick="filterStore('skins')">Skins</button>
+                <button class="tab-btn" onclick="filterStore('avatars')">Avatars</button>
+                <button class="tab-btn" onclick="filterStore('currency')">Currency</button>
+            </div>
+
+            <div id="store-grid" class="store-grid">
+                <!-- Store Items Injected Here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Runner Modal (Internal Placeholder) -->
+    <div id="game-runner-modal" class="modal full-screen-modal">
+        <div class="modal-content full-screen-content">
+            <button class="close-modal" onclick="closeGameRunner()">&times;</button>
+            <div id="game-runner-container"
+                style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <!-- Game loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 NexPlay Gaming. Powered by Convex.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
